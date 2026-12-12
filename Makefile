@@ -4,11 +4,8 @@ CPPFLAGS ?= -Iinclude
 
 TARGET := build/storm-sched
 SOURCES := src/main.cpp src/scheduling.cpp
-PAPER_BUILD_DIR := build/paper
-LATEX ?= pdflatex
-BIBTEX ?= bibtex
 
-.PHONY: all test paper clean
+.PHONY: all test clean
 all: $(TARGET)
 
 $(TARGET): $(SOURCES) include/sched/scheduling.hpp
@@ -17,15 +14,6 @@ $(TARGET): $(SOURCES) include/sched/scheduling.hpp
 
 test: $(TARGET)
 	python3 tests/test_algorithms.py $(TARGET)
-
-paper: $(PAPER_BUILD_DIR)/main.pdf
-
-$(PAPER_BUILD_DIR)/main.pdf: paper/main.tex paper/references.bib
-	mkdir -p $(PAPER_BUILD_DIR)
-	cd paper && $(LATEX) -interaction=nonstopmode -halt-on-error -output-directory=../$(PAPER_BUILD_DIR) main.tex
-	cd paper && $(BIBTEX) ../$(PAPER_BUILD_DIR)/main
-	cd paper && $(LATEX) -interaction=nonstopmode -halt-on-error -output-directory=../$(PAPER_BUILD_DIR) main.tex
-	cd paper && $(LATEX) -interaction=nonstopmode -halt-on-error -output-directory=../$(PAPER_BUILD_DIR) main.tex
 
 clean:
 	rm -rf build

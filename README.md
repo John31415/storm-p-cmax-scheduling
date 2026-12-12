@@ -42,14 +42,10 @@ El PTAS dual de Hochbaum–Shmoys para $m$ variable se omite en este prototipo. 
 
 Consulte [docs/implementation-cpp.md](docs/implementation-cpp.md) para interfaces, formato, límites y distinción entre garantías teóricas y comportamiento de esta implementación.
 
-## Reproducción y estado de la evidencia
+## Artículo académico
 
-Para compilar el artículo por separado del prototipo, con `pdflatex` y `bibtex` instalados:
+Consulta el [artículo sobre complejidad, algoritmos y prototipo para $P||C_{\max}$](paper/main.pdf).
 
-```sh
-make paper
-```
+## Pruebas y alcance
 
-El PDF y los archivos auxiliares se escriben en `build/paper/`; este target no compila ni ejecuta el código C++. `make test` ejecuta verificaciones de correctitud pequeñas.
-
-Las pruebas de correctitud comprueban propiedades funcionales del prototipo. El PTAS dual para $m$ variable es teórico y no está implementado.
+`make test` ejecuta verificaciones de correctitud pequeñas. El PTAS dual para $m$ variable es teórico y no está implementado.
