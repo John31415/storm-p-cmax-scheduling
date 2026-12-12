@@ -4,7 +4,7 @@
 
 Se estudia el modelo definido en [problem-formulation.md](problem-formulation.md): $n$ trabajos independientes, no preemptivos, con $p_j\in\mathbb Z_{>0}$, asignados a $m$ máquinas idénticas; se minimiza la carga máxima. Se distinguen $m$ fijo y $m$ parte de la entrada. El análisis no se extiende al scheduler completo de STORM.
 
-Este documento contiene dos esquemas: un FPTAS explícito por redondeo de duraciones para cada $m$ fijo y el PTAS de aproximación dual de Hochbaum y Shmoys para $m$ variable. Las pruebas del algoritmo de redondeo y de las cotas presentadas aquí son deducciones matemáticas. La existencia, atribución y tiempo del PTAS variable se verifican en el artículo de Hochbaum y Shmoys; el resultado de Sahni se cita con la limitación documental explicada en §8. Ninguna garantía es experimental.
+Este documento contiene dos esquemas: un FPTAS explícito por redondeo de duraciones para cada $m$ fijo y un resumen del PTAS de aproximación dual publicado por Hochbaum y Shmoys para $m$ variable. Las pruebas del algoritmo de redondeo y de sus cotas son deducciones matemáticas desarrolladas aquí. Para el PTAS variable se resumen la estructura y el análisis del artículo, pero no se presenta una demostración autocontenida de la subrutina dual ni del argumento de dominancia para insertar trabajos pequeños. La existencia, atribución y tiempo de ese resultado se sustentan en la fuente publicada; el resultado de Sahni se cita con la limitación documental explicada en §8. Ninguna garantía es experimental.
 
 Supondremos $0<\varepsilon\leq1$. Un esquema debe devolver una asignación factible de makespan a lo sumo $(1+\varepsilon)OPT$. Para PTAS, el tiempo es polinomial en la longitud de entrada para cada $\varepsilon$ fijo; para FPTAS también debe ser polinomial en $1/\varepsilon$.
 
@@ -51,13 +51,13 @@ y el espacio de dos capas es $O((Q+1)^{m-1})$. Guardar predecesores de todas las
 
 Las cotas cuentan sumas y comparaciones de enteros como operaciones aritméticas unitarias. Con datos binarios, cada carga tiene longitud polinomial en la entrada y el coste de bits añade un factor polinomial. Para cada constante fija $m$, el tiempo es polinomial tanto en $n$ como en $1/\varepsilon$: es un **FPTAS**. El exponente depende de $m$, por lo que esta afirmación no vale uniformemente si $m$ es entrada. El límite $Q=O(n^2/\varepsilon)$ no depende de la magnitud binaria de $p_{\max}$.
 
-La atribución del resultado clásico de FPTAS para tareas independientes con procesadores idénticos a Sahni (1976) es consistente con el material docente y con los metadatos del artículo; véase §8. La construcción anterior se prueba aquí de manera independiente y no afirma ser una reproducción literal del algoritmo de Sahni.
+La construcción anterior demuestra aquí un FPTAS para $m$ fijo. La referencia a Sahni (1976) es bibliográfica: los metadatos y el resumen consultados no permiten verificar que ese artículo contenga exactamente esta construcción. No se atribuyen a Sahni la recurrencia ni la cota temporal presentadas aquí.
 
 ## 4. PTAS para $m$ variable: aproximación dual
 
 ### 4.1. Subrutina para un umbral
 
-Un umbral $T>0$ convierte una instancia de scheduling en empaquetamiento: normalícese cada trabajo como $x_j=p_j/T$ y considérese que cada máquina es un bin de capacidad 1. Si existe una planificación de makespan $T$, los trabajos caben en $m$ bins. Una subrutina dual $\delta$ para bin packing debe devolver un empaquetamiento en a lo sumo el número óptimo de bins, donde cada bin puede tener carga hasta $1+\delta$.
+Un umbral $T>0$ convierte una instancia de scheduling en empaquetamiento: normalícese cada trabajo como $x_j=p_j/T$ y considérese que cada máquina es un bin de capacidad 1. Si existe una planificación de makespan $T$, los trabajos caben en $m$ bins. La subrutina dual $\delta$ publicada para bin packing devuelve un empaquetamiento en a lo sumo el número óptimo de bins, donde cada bin puede tener carga hasta $1+\delta$.
 
 Hochbaum y Shmoys construyen tal subrutina (para la forma necesaria aquí) con esta estructura:
 
@@ -66,13 +66,13 @@ Hochbaum y Shmoys construyen tal subrutina (para la forma necesaria aquí) con e
 3. Enumerar configuraciones factibles en esos tamaños inferiores. Una configuración es un vector de conteos cuya suma de tamaños inferiores no excede 1.
 4. Resolver por programación dinámica el empaquetamiento de mínimo número de bins para las multiplicidades de tipos redondeados.
 5. Asignar los trabajos originales según las configuraciones. Cada bin de grandes trabajos carga a lo sumo $1+\delta$, porque hay como máximo $1/\delta$ objetos grandes por bin y cada redondeo pierde menos de $\delta^2$.
-6. Insertar los trabajos pequeños en bins con carga a lo sumo 1, abriendo uno nuevo cuando no haya tal bin. La prueba de dominancia de la construcción dual garantiza que el total de bins no excede el óptimo para la instancia normalizada; la carga final sigue siendo a lo sumo $1+\delta$.
+6. En el esquema publicado, insertar los trabajos pequeños en bins con carga a lo sumo 1, abriendo uno nuevo cuando no haya tal bin. El argumento de dominancia de Hochbaum y Shmoys garantiza que el total de bins no excede el óptimo para la instancia normalizada; la carga final sigue siendo a lo sumo $1+\delta$. Ese argumento se cita aquí, pero no se demuestra.
 
-Para hacer explícito el conteo, el número de tipos grandes es $s=\lceil1/\delta^2\rceil$. Hay a lo sumo $n^s$ vectores de multiplicidades y un número constante (en $n$, aunque exponencial en $1/\delta$) de configuraciones por estado. La recurrencia resta una configuración factible de las multiplicidades disponibles. Así, para $\delta$ fijo, el número de estados y transiciones es polinomial en $n$. Se guardan predecesores para reconstruir las configuraciones. Esta es una cota temporal conservadora suficiente para probar PTAS; la cota publicada más ajustada se da abajo.
+Para hacer explícito el conteo del componente de trabajos grandes, el número de tipos es $s=\lceil1/\delta^2\rceil$. Hay a lo sumo $n^s$ vectores de multiplicidades y un número constante (en $n$, aunque exponencial en $1/\delta$) de configuraciones por estado. La recurrencia resta una configuración factible de las multiplicidades disponibles. Así, para $\delta$ fijo, este componente tiene un número polinomial en $n$ de estados y transiciones. Se guardan predecesores para reconstruir las configuraciones. Este conteo por sí solo no demuestra la garantía dual ni la corrección de la inserción de trabajos pequeños; esos resultados se toman del análisis publicado.
 
 ### 4.2. Búsqueda del umbral y algoritmo completo
 
-Se prueba un umbral $T$ ejecutando la subrutina dual. Si devuelve más de $m$ bins, se rechaza $T$; si devuelve a lo sumo $m$, se acepta y se asignan los bins a máquinas. Un umbral aceptado produce una planificación con makespan a lo sumo $(1+\delta)T$. Por tanto, cualquier umbral aceptado satisface $OPT\leq(1+\delta)T$; todo $T\geq OPT$ se acepta porque una planificación óptima es un empaquetamiento en $m$ bins y la subrutina no usa más bins que el óptimo.
+Usando las propiedades de la subrutina dual publicada, se prueba un umbral $T$ ejecutando el empaquetamiento. Si devuelve más de $m$ bins, se rechaza $T$; si devuelve a lo sumo $m$, se acepta y se asignan los bins a máquinas. Un umbral aceptado produce una planificación con makespan a lo sumo $(1+\delta)T$. Por tanto, cualquier umbral aceptado satisface $OPT\leq(1+\delta)T$; todo $T\geq OPT$ se acepta porque una planificación óptima es un empaquetamiento en $m$ bins y la subrutina no usa más bins que el óptimo.
 
 **Esquema PTAS-HS$(I,\varepsilon)$.** Sea $\delta=\varepsilon/3$. Obtener un límite superior $U$ con LS y un límite inferior $L=\max\{p_{\max},\lceil\sum_jp_j/m\rceil\}$. Probar la secuencia geométrica $T_k=U/(1+\delta)^k$, para $k=0,1,\ldots$, mientras $T_k\geq L$. Guardar la asignación de la prueba aceptada con el menor umbral entre los probados y devolverla. La implementación puede conservar los umbrales racionales exactamente o usar una representación numérica con precisión certificada; no redondear un umbral hacia abajo sin ajustar la prueba.
 
@@ -101,13 +101,13 @@ porque $(1+\varepsilon/3)^2\leq1+\varepsilon$ para $0<\varepsilon\leq1$. La sali
 
 La razón $U/L$ es a lo sumo $m$ usando $U\leq\sum_jp_j$ y $L\geq\sum_jp_j/m$, por lo que se prueban $O(\log(m)/\delta)$ umbrales. Los racionales de la secuencia tienen longitud binaria polinomial en la entrada y en el número de iteraciones. La subrutina corre en $O((n/\delta)^{1/\delta^2})$ según el análisis publicado (variantes de redondeo y convenciones de techo solo alteran la expresión en constantes/exponentes equivalentes). Por consiguiente, el algoritmo corre en tiempo $f(1/\varepsilon)\,n^{O(1/\varepsilon^2)}$ y espacio polinomial en $n$ para $\varepsilon$ fijo. Es **PTAS** porque para cada $\varepsilon$ fijo el exponente es constante; no se ha probado tiempo polinomial en $1/\varepsilon$ y esta dependencia no lo clasifica como FPTAS.
 
-La prueba de empaquetamiento y el conteo de estados corresponden al esquema dual de Hochbaum y Shmoys. No deben confundirse con el PTAS para $m$ fijo del mismo material docente: enumerar directamente las asignaciones de las tareas grandes deja de ser polinomial si $m$ es variable. El esquema de §4 funciona en el régimen variable.
+El esquema y las propiedades utilizadas corresponden al resultado publicado de Hochbaum y Shmoys; la descripción de §4 no constituye una prueba autocontenida de ese PTAS. Este resultado no debe confundirse con el PTAS para $m$ fijo: enumerar directamente las asignaciones de los trabajos grandes deja de ser polinomial si $m$ es variable. El esquema publicado funciona en el régimen variable.
 
 ## 5. Límites: por qué no hay FPTAS para $m$ variable (salvo $P=NP$)
 
 El análisis de complejidad computacional establece que la decisión de $P||C_{\max}$ con $m$ variable es fuertemente NP-completa. El makespan es entero para los datos del proyecto y $OPT\leq\sum_jp_j$, que es polinomial en la longitud de la instancia unaria. Si hubiera un FPTAS, ejecutarlo con $\varepsilon<1/(2\sum_jp_j)$ devolvería un makespan entero estrictamente menor que $OPT+1$, por lo que sería óptimo. El tiempo sería polinomial en $n$, en la longitud binaria y en $1/\varepsilon=O(\sum_jp_j)$: un algoritmo exacto pseudopolinomial para el problema fuertemente NP-duro. Eso implicaría $P=NP$.
 
-Esta deducción usa el teorema estándar de que un FPTAS para un problema de optimización entero adecuadamente acotado induce un algoritmo exacto pseudopolinomial. La fuerte NP-dureza excluye así un FPTAS, pero no un PTAS, porque el PTAS permite que el exponente en $n$ dependa de $1/\varepsilon$. El resultado positivo de §4 muestra que esa posibilidad se realiza para este problema.
+Esta deducción usa el teorema estándar de que un FPTAS para un problema de optimización entero adecuadamente acotado induce un algoritmo exacto pseudopolinomial. La fuerte NP-dureza excluye así un FPTAS, pero no un PTAS, porque el PTAS permite que el exponente en $n$ dependa de $1/\varepsilon$. El resultado publicado de Hochbaum y Shmoys establece que esa posibilidad se realiza para este problema; §4 resume su esquema y no reproduce su demostración completa.
 
 En el régimen $m$ fijo, la barrera anterior no aplica: el análisis de complejidad computacional solo estableció NP-dureza débil y el análisis de algoritmos exactos obtuvo PD pseudopolinomial. El FPTAS de §3 no contradice esa dureza; para precisiones muy pequeñas su tiempo crece polinomialmente en $1/\varepsilon$.
 
@@ -122,17 +122,16 @@ En el régimen $m$ fijo, la barrera anterior no aplica: el análisis de compleji
 | PD exacta | $m$ fijo | $1$ | Pseudopolinomial con exponente $m-1$ | Exacto, no polinomial en bits en general |
 | Branch and Bound | $m$ variable | $1$ | Exponencial en peor caso | Exacto, sin garantía polinomial |
 
-Las razones son cocientes $C_A/OPT$. Cuando $OPT$ no es conocido, comparar con $LB$ sigue siendo solo una cota de razón, como se fijó en D-012. El PTAS de HS y el FPTAS de redondeo son resultados del modelo abstracto, no garantías para el scheduler de STORM.
+Las razones son cocientes $C_A/OPT$. Cuando $OPT$ no es conocido, comparar con $LB$ solo da una referencia basada en una cota inferior, no la razón real de aproximación. El PTAS de HS y el FPTAS de redondeo son resultados del modelo abstracto, no garantías para el scheduler de STORM.
 
 ## 7. Límites técnicos
 
 - La tabla DP de §3 es una construcción demostrada en este documento; no se afirma que sea la variante más rápida disponible.
-- La descripción del PTAS de §4 expone la arquitectura dual, pero la subrutina de inserción de trabajos pequeños no queda especificada con una recurrencia autocontenida. El prototipo omite este algoritmo y no atribuye a una implementación incompleta la garantía publicada.
+- La descripción del PTAS de §4 resume la arquitectura dual publicada, pero no demuestra el argumento de dominancia para insertar trabajos pequeños ni especifica una subrutina autocontenida. El prototipo omite este algoritmo y no atribuye a una implementación incompleta la garantía publicada.
 - No se extrapolaron garantías a STORM.
 
 ## 8. Fuentes académicas verificadas
 
 1. Dorit S. Hochbaum y David B. Shmoys, “Using Dual Approximation Algorithms for Scheduling Problems: Theoretical and Practical Results”, *Journal of the ACM* 34(1), 144–162 (1987), DOI [10.1145/7531.7535](https://doi.org/10.1145/7531.7535). Se consultó el texto completo disponible en copia académica: definición de aproximación dual y búsqueda de umbral (§2), reducción de objetos pequeños y redondeo por configuraciones (§3), tabla dinámica y cota de tiempo $O((n/\varepsilon)^{1/\varepsilon^2})$ (pp. 150–151). El propio artículo formula el problema con trabajos enteros y máquinas idénticas.
 2. Sartaj K. Sahni, “Algorithms for Scheduling Independent Tasks”, *Journal of the ACM* 23(1), 116–127 (1976), DOI [10.1145/321921.321934](https://doi.org/10.1145/321921.321934). Se verificaron título, autoría, volumen, páginas, año y que el artículo trata trabajos independientes en procesadores idénticos, PD y técnicas de aproximación, mediante metadatos de ACM/JACM y el texto de vista previa alojado por Paperity. El texto completo no se pudo revisar en esta consulta, así que no se atribuye a Sahni la recurrencia concreta de §3 ni una cota temporal exacta.
-3. Ronald L. Graham, “Bounds for Certain Multiprocessing Anomalies”, *Bell System Technical Journal* 45(9), 1563–1581 (1966), y “Bounds on Multiprocessing Timing Anomalies”, *SIAM Journal on Applied Mathematics* 17(2), 416–429 (1969), según las referencias de análisis de aproximación y el material docente. No son fuentes centrales para las pruebas de PTAS/FPTAS aquí.
-4. `conferencias.txt`, capítulos 21 §7 y 22 §§8–9: explicación docente del PTAS para $m$ fijo, la atribución del FPTAS a Sahni, el PTAS variable de Hochbaum–Shmoys y la barrera de fuerte NP-dureza. Es material autorizado del proyecto, pero las atribuciones se cotejaron con las fuentes académicas indicadas arriba.
+3. Ronald L. Graham, “Bounds for Certain Multiprocessing Anomalies”, *Bell System Technical Journal* 45(9), 1563–1581 (1966), y “Bounds on Multiprocessing Timing Anomalies”, *SIAM Journal on Applied Mathematics* 17(2), 416–429 (1969). No son fuentes centrales para las pruebas de PTAS/FPTAS aquí.

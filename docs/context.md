@@ -34,9 +34,9 @@ Ninguna decisión provisional debe presentarse como un resultado demostrado.
 
 ## D-001 — Problema objeto de estudio
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Se estudiará el problema clásico de scheduling de máquinas idénticas:
+El objeto de estudio es el problema clásico de scheduling de máquinas idénticas:
 
 $$
 P||C_{\max}
@@ -48,123 +48,123 @@ El objetivo es minimizar el máximo tiempo de finalización entre las máquinas.
 
 ## D-002 — Modelo de máquinas
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Se considerarán máquinas paralelas idénticas. Cada trabajo se asignará a exactamente una máquina y no podrá interrumpirse una vez iniciado.
+Se consideran máquinas paralelas idénticas. Cada trabajo se asigna a exactamente una máquina y no puede interrumpirse una vez iniciado.
 
-No se modelarán inicialmente diferencias de velocidad, capacidades o recursos entre máquinas.
+No se modelan diferencias de velocidad, capacidades o recursos entre máquinas.
 
 ## D-003 — Tiempos de procesamiento
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Se considerarán tiempos de procesamiento enteros positivos:
+Se consideran tiempos de procesamiento enteros positivos:
 
 $$
 p_j\in\mathbb{Z}_{>0}
 $$
 
-Se asumirá una representación binaria de los valores en la entrada para el análisis de complejidad.
+Se asume una representación binaria de los valores en la entrada para el análisis de complejidad.
 
-La elección permite estudiar de forma precisa la diferencia entre algoritmos polinomiales, pseudopolinomiales y exponenciales.
+Esta elección permite distinguir entre algoritmos polinomiales, pseudopolinomiales y exponenciales.
 
 Cualquier extensión a tiempos reales o racionales deberá especificar cómo se representan y cómo afecta esto al análisis.
 
 ## D-004 — Número de máquinas
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Se estudiarán dos escenarios:
+Se distinguen dos escenarios:
 
 1. $m$ fijo: el número de máquinas es una constante.
 2. $m$ variable: el número de máquinas forma parte de la entrada.
 
-Esta distinción se mantendrá explícita en los resultados de complejidad y aproximación.
+Esta distinción se mantiene explícita en los resultados de complejidad y aproximación.
 
 ## D-005 — Versiones del problema
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Se distinguirán:
+Se distinguen:
 
 - **Versión de optimización:** encontrar una asignación que minimice $C_{\max}$.
 - **Versión de decisión:** determinar si existe una asignación cuyo makespan no supere un umbral $B$.
 
-La pertenencia a NP y las reducciones se formularán sobre la versión de decisión. La relación con la versión de optimización se explicará por separado.
+La pertenencia a NP y las reducciones se formulan sobre la versión de decisión. Su relación con la versión de optimización se trata por separado.
 
 ## D-006 — Certificado de la versión de decisión
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Un certificado podrá especificar la máquina asignada a cada trabajo.
+El certificado especifica la máquina asignada a cada trabajo.
 
-El verificador comprobará:
+El verificador comprueba:
 
 1. Que cada trabajo aparece asignado exactamente una vez.
 2. Que la asignación utiliza máquinas válidas.
 3. Que la suma de los tiempos de procesamiento de cada máquina no supera $B$.
 
-También se analizará el coste de las operaciones aritméticas según la representación binaria de los datos.
+El coste de las operaciones aritméticas se analiza según la representación binaria de los datos.
 
 ## D-007 — Reducción desde PARTITION
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Se estudiará una reducción desde PARTITION para establecer la NP-dureza débil del caso de dos máquinas.
+Se utiliza una reducción desde PARTITION para establecer la NP-dureza débil del caso de dos máquinas.
 
-La construcción deberá contemplar correctamente instancias cuya suma total sea impar, evitando depender de una hipótesis no garantizada sobre la paridad.
+La construcción contempla instancias cuya suma total es impar, sin depender de una hipótesis no garantizada sobre la paridad.
 
 ## D-008 — Reducción desde 3-PARTITION
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Se estudiará una reducción desde 3-PARTITION para demostrar la fuerte NP-dureza cuando el número de máquinas es variable.
+Se utiliza una reducción desde 3-PARTITION para demostrar la fuerte NP-dureza cuando el número de máquinas es variable.
 
-Se analizará la construcción con $3q$ trabajos y $q$ máquinas, verificando las condiciones de las duraciones y el umbral de makespan.
+La construcción con $3q$ trabajos y $q$ máquinas verifica las condiciones de las duraciones y el umbral de makespan.
 
 ## D-009 — Distinción entre NP-dureza débil y fuerte
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-La investigación distinguirá explícitamente:
+La investigación distingue explícitamente:
 
 - NP-dureza débil.
 - NP-dureza fuerte.
 - NP-completitud de la versión de decisión.
 - NP-dureza de la versión de optimización.
 
-No se utilizarán estas expresiones como sinónimos.
+Estas expresiones no se utilizan como sinónimos.
 
 ## D-010 — Algoritmos exactos candidatos
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Se estudiarán:
+Se analizan:
 
 - Enumeración exhaustiva.
 - Branch and Bound.
 - Programación dinámica en los casos en que resulte pertinente.
 
-Branch and Bound es el candidato principal para la implementación exacta, debido a la posibilidad de utilizar cotas y simetrías entre máquinas idénticas.
+Branch and Bound es el método exacto implementado, con cotas y simetrías entre máquinas idénticas.
 
-Esta selección no es definitiva: deberá justificarse mediante el análisis teórico.
+La enumeración y la programación dinámica se analizan como métodos exactos de referencia.
 
 ## D-011 — Algoritmos de aproximación
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Se estudiarán como algoritmos principales:
+Se estudian como algoritmos principales:
 
 - List Scheduling (LS), también denominada regla de Graham.
 - Longest Processing Time First (LPT).
 
-Se analizarán sus garantías de peor caso y complejidad.
+Se analizan sus garantías de peor caso y complejidad.
 
 ## D-012 — Cotas inferiores
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Se utilizará como cota inferior básica:
+Se utiliza como cota inferior básica:
 
 $$
 LB(I)=\max\left\{
@@ -173,13 +173,13 @@ LB(I)=\max\left\{
 \right\}
 $$
 
-Cuando se conozca el óptimo, se podrá calcular la razón real:
+Cuando se conoce el óptimo, se calcula la razón real:
 
 $$
 \rho(A,I)=\frac{C_{\max}(A(I))}{OPT(I)}
 $$
 
-Cuando el óptimo sea desconocido, se podrá utilizar:
+Cuando el óptimo es desconocido, se utiliza:
 
 $$
 \frac{C_{\max}(A(I))}{LB(I)}
@@ -189,43 +189,41 @@ Este último cociente es una comparación respecto a una cota inferior y no debe
 
 ## D-013 — PTAS y FPTAS
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Se estudiarán por separado:
+Se distinguen por separado:
 
 - El caso de $m$ fijo.
 - El caso de $m$ variable.
 
-El material docente señala un FPTAS para $m$ fijo, asociado a Sahni, y un PTAS para $m$ variable, asociado a Hochbaum y Shmoys.
+El FPTAS para $m$ fijo se construye y demuestra en el proyecto. El PTAS para $m$ variable se presenta como resumen del resultado publicado de Hochbaum y Shmoys, sin atribuir al proyecto una demostración autocontenida. La atribución histórica a Sahni se limita a lo respaldado por las fuentes consultadas.
 
-También señala que la fuerte NP-dureza excluye un FPTAS para el caso variable bajo $P\neq NP$, pero no excluye por sí sola un PTAS.
-
-Estos resultados deberán verificarse y desarrollarse a partir de las fuentes correspondientes.
+También se demuestra que la fuerte NP-dureza excluye un FPTAS para el caso variable bajo $P\neq NP$, sin excluir por sí sola un PTAS.
 
 ## D-014 — Lenguaje de implementación
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-La implementación se realizará en C++.
+La implementación se realiza en C++17.
 
-La implementación en C++ requiere elegir estructuras de datos, estándar del lenguaje, sistema de compilación y herramientas de pruebas. Esas elecciones no cambian las garantías matemáticas del modelo.
+El proyecto utiliza las estructuras de datos, el estándar, el sistema de compilación y las herramientas de pruebas descritas en la documentación de implementación. Estas elecciones no modifican las garantías matemáticas del modelo.
 
 ## D-015 — Independencia de las garantías teóricas
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Las garantías teóricas se demostrarán mediante argumentos matemáticos.
+Las garantías teóricas se establecen mediante argumentos matemáticos.
 
 Las observaciones sobre el código no sustituyen una demostración matemática ni justifican por sí solas una garantía universal.
 
 ## D-016 — Relación con STORM
 
-**Estado:** Provisional.
+**Estado:** Aprobada.
 
-Los resultados de $P||C_{\max}$ se interpretarán como resultados de un modelo abstracto de asignación estática.
+Los resultados de $P||C_{\max}$ se interpretan como resultados de un modelo abstracto de asignación estática.
 
-No se afirmará que un algoritmo para $P||C_{\max}$ resuelve automáticamente el scheduling distribuido de STORM.
+No se afirma que un algoritmo para $P||C_{\max}$ resuelva automáticamente el scheduling distribuido de STORM.
 
-Toda extrapolación deberá identificar las hipótesis adicionales necesarias.
+Toda extrapolación debe identificar las hipótesis adicionales necesarias.
 
 ---

@@ -18,8 +18,6 @@ Este documento desarrolla tres enfoques exactos: enumeración, búsqueda Branch 
 
 Dell’Amico y Martello presentan cotas y un procedimiento B&B exacto [1]; Haouari y Jemmali describen una versión posterior con cotas reforzadas y una estrategia de ramificación que rompe simetría [2]; Mokotoff estudia una formulación poliédrica y un algoritmo exacto basado en relajaciones lineales y desigualdades válidas [3]. Son métodos más sofisticados que el B&B genérico expuesto aquí; sus experimentos no dan una cota polinomial de peor caso.
 
-El material `conferencias.txt`, capítulo 21 §5, presenta el problema, la regla de Graham y LPT; capítulo 19 §8 trata la reducción de 3-PARTITION. No desarrolla B&B ni la PD exacta; el análisis se basa en las definiciones y referencias académicas.
-
 ## 3. Enumeración exhaustiva
 
 ### 3.1. Espacio de soluciones etiquetadas
@@ -209,7 +207,6 @@ Los resultados corresponden exclusivamente a $P||C_{\max}$ con máquinas idénti
 1. Mauro Dell’Amico y Silvano Martello. “Optimal Scheduling of Tasks on Identical Parallel Processors”. *ORSA Journal on Computing*, 7(2), 191–200, 1995. DOI: [10.1287/ijoc.7.2.191](https://doi.org/10.1287/ijoc.7.2.191). Artículo original: cotas y Branch and Bound exacto.
 2. Mohamed Haouari y Mahdi Jemmali. “Tight bounds for the identical parallel machine-scheduling problem: Part II”. *International Transactions in Operational Research*, 15(1), 19–34, 2008. DOI: [10.1111/j.1475-3995.2007.00605.x](https://doi.org/10.1111/j.1475-3995.2007.00605.x). Artículo original: cotas reforzadas, B&B y ruptura de simetría; evaluaciones experimentales.
 3. Ethel Mokotoff. “An exact algorithm for the identical parallel machine scheduling problem”. *European Journal of Operational Research*, 152(3), 758–769, 2004. DOI: [10.1016/S0377-2217(02)00726-9](https://doi.org/10.1016/S0377-2217(02)00726-9). Artículo original: formulación poliédrica, desigualdades válidas y relajaciones lineales para un algoritmo exacto.
-4. `conferencias.txt`, capítulo 21 §5 (“Balanceo de carga: la regla de Graham”) y capítulo 19 §8 (“3-partición y el makespan”). Material docente: exposición de aproximación y complejidad; no desarrolla B&B ni la PD exacta.
 
 ### Trazabilidad
 

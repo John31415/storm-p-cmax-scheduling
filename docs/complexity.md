@@ -221,23 +221,25 @@ $$ \boxed{P2||C_{\max}\text{ es NP-completo.}} $$
 ### 4.4. Extensión a cualquier número fijo $m\geq2$
 
 El resultado de dureza no depende de que la constante fijada sea
-exactamente dos. Para una constante $m_0\geq2$, puede usarse la
-misma instancia de PARTITION y añadir $m_0-2$ trabajos auxiliares, cada
-uno de duración $B=\lfloor T/2\rfloor$, manteniendo el
-umbral $B$.
+exactamente dos. Para $m_0=2$, se usa directamente la transformación
+de §4.2. Para una constante $m_0>2$, se distinguen los siguientes casos.
 
+Si $T=1$, la instancia de PARTITION consta necesariamente del único
+entero $1$ y es negativa. Se transforma en la instancia fija con $m_0$
+máquinas, $m_0+1$ trabajos de duración $1$ y umbral $1$. Es negativa,
+pues al menos una máquina tendría carga al menos $2$.
+
+Si $T\geq2$, se añaden a la instancia de §4.2 otros $m_0-2$ trabajos,
+cada uno de duración $B=\lfloor T/2\rfloor$, y se conserva el umbral
+$B$. Como $B\geq1$, los trabajos auxiliares tienen duración positiva.
 En cualquier solución con makespan a lo sumo $B$, cada trabajo auxiliar
 ocupa una máquina distinta y la llena por completo. Ningún trabajo
 original puede compartir esas máquinas, pues todos tienen duración
 positiva. Quedan exactamente dos máquinas para los trabajos originales.
 La suma de estos trabajos es $T$, y la condición de que ambas cargas
-sean a lo sumo $\lfloor T/2\rfloor$ es equivalente a una
-partición de igual suma, como en el teorema 2.
-
-Para las instancias triviales con $T<2$, se puede restringir PARTITION
-a su subfamilia no trivial ---sin alterar su NP-completitud--- o
-resolver esos casos antes de aplicar la transformación. Como $m_0$ es
-constante, añadir $m_0-2$ trabajos conserva el tamaño polinomial.
+sean a lo sumo $\lfloor T/2\rfloor$ es equivalente a una partición de
+igual suma, como en el teorema 2. Como $m_0$ es constante, ambas ramas
+de la transformación tienen tamaño polinomial.
 
 Así, para cada constante fija $m_0\geq2$, la versión de decisión
 correspondiente es NP-completa.
@@ -499,27 +501,7 @@ Su utilidad para STORM es teórica y delimitada: caracterizan la
 dificultad de la asignación estática de trabajos independientes a
 máquinas idénticas bajo tiempos de procesamiento conocidos.
 
-## 9. Relación con el material docente y trazabilidad
-
-### 9.1. Contenido del material docente
-
-En conferencias.txt se utilizaron:
-
--   **Capítulo 21, §5, «Balanceo de carga: la regla de Graham».**
-    Presenta el problema con máquinas idénticas y duraciones enteras
-    positivas, identifica el caso de dos máquinas con PARTITION y
-    describe las cotas de carga.
--   **Capítulo 19, §8, «3-partición y el makespan».** Presenta
-    3-PARTITION, su NP-completitud fuerte y la reducción al problema de
-    makespan con número variable de máquinas.
-
-Se conserva la organización y terminología del material. La demostración
-de este análisis hace explícitos los pasos que el material resume:
-certificado y verificador; construcción de cada transformación; prueba
-de ambas direcciones; análisis de tamaño; y efecto de la codificación
-numérica.
-
-### 9.2. Verificación externa
+## 9. Verificación y trazabilidad académica
 
 La formulación de 3-PARTITION y su NP-completitud fuerte se contrastaron
 con Garey y Johnson, *Computers and Intractability* (1979), sección
@@ -532,7 +514,7 @@ El marco general de NP-completitud fuerte y sus implicaciones se
 contrastó con Garey y Johnson (1978), «"Strong" NP-Completeness Results:
 Motivation, Examples, and Implications».
 
-### 9.3. Deducciones desarrolladas en este análisis
+### 9.1. Deducciones desarrolladas en este análisis
 
 Son demostraciones explícitas de este documento:
 
@@ -579,9 +561,5 @@ $$GJ79$$ Michael R. Garey y David S. Johnson. *Computers and
 Intractability: A Guide to the Theory of NP-Completeness*. W. H.
 Freeman, 1979. En particular, la sección 4.2.2 sobre demostraciones de
 NP-completitud fuerte y el catálogo A5.2, "Multiprocessor Scheduling".
-
-$$DOC$$ conferencias.txt, capítulo 19, §8, «3-partición y el
-makespan»; capítulo 21, §5, «Balanceo de carga: la regla de Graham».
-Material docente del proyecto.
 
 ------------------------------------------------------------------------

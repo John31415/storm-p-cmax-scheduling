@@ -292,7 +292,3 @@ Se adoptan las convenciones siguientes:
 - Se estudian por separado $m$ fijo y $m$ variable.
 - La función objetivo es minimizar $C_{\max}$.
 - La formulación no pretende modelar el scheduler distribuido completo de STORM.
-
----
-
-**Material docente de referencia:** `conferencias.txt`, capítulo 21, §5 («Balanceo de carga: la regla de Graham») y capítulo 19, §8 («3-partición y el makespan»). Se conserva la terminología de trabajos/tareas, máquinas idénticas, carga y makespan empleada en el material. Esta formulación desarrolla explícitamente los supuestos y las definiciones necesarios para el alcance de la investigación.

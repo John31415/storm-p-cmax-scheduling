@@ -2,7 +2,7 @@
 
 | Afirmación | Fuente del proyecto | Fuente académica | Límite |
 |---|---|---|---|
-| Modelo, codificación binaria y versiones de decisión/optimización | `docs/problem-formulation.md`; decisiones D-001–D-009 y D-016 en `docs/PROJECT_CONTEXT.md` | Modelo clásico expuesto en el artículo | Abstracción; no describe el scheduler completo de STORM |
+| Modelo, codificación binaria y versiones de decisión/optimización | `docs/problem-formulation.md`; `docs/complexity.md` | Formulación clásica de $P||C_{\max}$ | Abstracción; no describe el scheduler completo de STORM |
 | NP-completitud débil para $m$ fijo y fuerte para $m$ variable | `docs/complexity.md` | Garey y Johnson (1978, 1979) | La optimización se clasifica como NP-dura, no NP-completa |
 | Enumeración, simetría, B&B y PD | `docs/exact-algorithms.md` | Dell'Amico–Martello; Haouari–Jemmali; Mokotoff | Los pseudocódigos genéricos son análisis del proyecto; no heredan resultados computacionales publicados |
 | Cota inferior, LS y su garantía | `docs/approximation-algorithms.md` | Graham (1969) | La cota y prueba de LS se desarrollan en el documento; el coste se analiza con heaps |

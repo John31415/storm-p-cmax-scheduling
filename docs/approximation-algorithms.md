@@ -70,4 +70,4 @@ Estas cotas cuentan comparaciones y operaciones aritméticas sobre cargas como o
 
 ## 8. Atribuciones y referencias consultadas
 
-La cota inferior y la prueba de LS se derivan directamente de las cargas de una asignación. La fuente primaria de la garantía LPT es Ronald L. Graham, “Bounds on Multiprocessing Timing Anomalies”, *SIAM Journal on Applied Mathematics* 17(2), 416–429 (1969), Teorema 2, DOI [10.1137/0117039](https://doi.org/10.1137/0117039). El material docente `conferencias.txt`, capítulo 21 §5, presenta las cotas y LS; sus metadatos sobre Graham no sustituyen esta referencia primaria.
+La cota inferior y la prueba de LS se derivan directamente de las cargas de una asignación. La fuente primaria de la garantía LPT es Ronald L. Graham, “Bounds on Multiprocessing Timing Anomalies”, *SIAM Journal on Applied Mathematics* 17(2), 416–429 (1969), Teorema 2, DOI [10.1137/0117039](https://doi.org/10.1137/0117039).
