@@ -1,0 +1,35 @@
+# IDE settings local to a developer
+.vscode/
+.idea/
+
+# Compiled binaries and build outputs
+/build/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Generated LaTeX files if built inside paper/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+paper/*.pdf
+
+# OS metadata
+.DS_Store
+Thumbs.db

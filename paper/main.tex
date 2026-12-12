@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}{Lema}
+\newtheorem{definition}{Definición}
+\title{Scheduling de máquinas paralelas idénticas: complejidad, algoritmos y prototipo para $P||C_{\max}$}
+\author{Investigación sobre algoritmos de scheduling motivada por STORM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Estudiamos $P||C_{\max}$, el problema de asignar trabajos independientes, no preemptivos y de duración conocida a máquinas paralelas idénticas, minimizando el makespan. Presentamos la formulación de decisión y optimización, la complejidad para un número fijo y variable de máquinas, y una síntesis de algoritmos exactos y de aproximación. Para $m$ fijo, la versión de decisión es débilmente NP-completa y admite programación dinámica pseudopolinomial; para $m$ variable es fuertemente NP-completa. Resumimos LS, LPT, Branch and Bound y programación dinámica, así como un FPTAS para cada $m$ fijo y el PTAS teórico de aproximación dual para $m$ variable. Describimos un prototipo C++17 que implementa LS, LPT, B\&B, PD y el FPTAS de $m$ fijo; el PTAS variable no forma parte del código. El modelo es una abstracción de asignación estática y no representa el scheduler distribuido completo de STORM.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} scheduling; máquinas paralelas idénticas; makespan; complejidad computacional; algoritmos de aproximación; reproducibilidad.
+
+\section{Introducción}
+
+Asignar trabajos a recursos paralelos para reducir el tiempo de terminación es un problema fundamental de optimización combinatoria. Este artículo estudia la versión $P||C_{\max}$: las máquinas son idénticas, cada trabajo se ejecuta sin interrupción en una sola máquina, todos están disponibles inicialmente y sus tiempos se conocen. El objetivo es minimizar la carga máxima. La motivación procede de STORM, una plataforma distribuida para entrenamiento y despliegue de modelos de aprendizaje automático; la relación es conceptual y parcial. Un sistema real puede tener workers heterogéneos, estimaciones inciertas, comunicación, precedencias, llegadas dinámicas, restricciones de recursos y fallos, que no aparecen en este modelo \citep{project-formulation}.
+
+El análisis responde cuatro preguntas: cómo cambia la complejidad entre $m$ fijo y $m$ variable; qué ofrecen los métodos exactos elementales; qué garantías dan LS, LPT y los esquemas de aproximación; y cuáles son las propiedades de la implementación disponible. Las demostraciones y los detalles ampliados se presentan en los documentos técnicos enlazados \citep{project-complexity,project-exact,project-approx,project-ptas,project-implementation}.
+
+\section{Modelo y notación}
+
+Una instancia es $I=(n,m,p_1,\ldots,p_n)$, con $n,m\in\mathbb{Z}_{>0}$ y $p_j\in\mathbb{Z}_{>0}$ codificados en binario. Una asignación es una función $a:\{1,\ldots,n\}\to\{1,\ldots,m\}$. La carga de la máquina $i$ y el makespan son
+\[
+ L_i(a)=\sum_{j:a(j)=i}p_j,\qquad C_{\max}(a)=\max_{1\le i\le m}L_i(a).
+\]
+La optimización busca $OPT(I)=\min_a C_{\max}(a)$. La decisión recibe además $B\in\mathbb{Z}_{\ge0}$ y pregunta si $OPT(I)\le B$. Un vector con la máquina asignada a cada trabajo es un certificado verificable en tiempo polinomial en la longitud binaria de la entrada; el verificador suma cargas solo para las máquinas usadas y no requiere recorrer $m$ identificadores cuando $m\gg n$ \citep{project-formulation,project-complexity}.
+
+Distinguimos $m=m_0$ constante de $m$ parte de la entrada. Para $P=\sum_jp_j$ y $p_{\max}=\max_jp_j$, toda asignación satisface
+\begin{equation}\label{eq:lb}
+ OPT(I)\ge LB(I):=\max\{P/m,p_{\max}\}.
+\end{equation}
+El promedio de cargas prueba el primer término y el trabajo más largo el segundo. En cómputo entero puede usarse $\lceil P/m\rceil$. Si el óptimo está certificado se reporta $C_A/OPT$; si no, $C_A/LB$ es solo comparación con una cota inferior, conforme a D-012.
+
+\section{Complejidad computacional}
+
+La versión de decisión pertenece a NP: basta verificar asignación única, índices válidos y que ninguna carga supere $B$. Para $m=1$ es trivial. Para todo $m\ge2$ fijo es débilmente NP-completa: PARTITION da NP-dureza y una PD con estados de cargas de $m-1$ máquinas resuelve en $O(nm(B+1)^{m-1})$ tiempo y $O((B+1)^{m-1})$ espacio. Su dependencia del valor numérico de $B$, no de $\log B$ solamente, es pseudopolinomial. La construcción desde PARTITION se fija para manejar también suma impar.
+
+Con $m$ variable, la reducción desde 3-PARTITION toma sus $3q$ valores como trabajos, usa $q$ máquinas y umbral $B$. Las cotas $B/4<a_j<B/2$ y suma total $qB$ fuerzan tres trabajos de suma $B$ en cada máquina; la equivalencia vale en ambas direcciones y conserva los valores. Así, decisión es fuertemente NP-completa \citep{gareyjohnson78,gareyjohnson79}. La versión de optimización es NP-dura; no la llamamos NP-completa, término reservado aquí para lenguajes de decisión. El detalle de las reducciones y la codificación está en \citet{project-complexity}.
+
+\section{Algoritmos}
+
+\subsection{Métodos exactos}
+
+La enumeración prueba las $m^n$ asignaciones etiquetadas. Renombrar máquinas idénticas preserva el objetivo; al construir prefijos basta explorar una máquina de cada carga distinta y una única máquina vacía canónica. Branch and Bound (B\&B) conserva una solución factible incumbente y poda un prefijo cuando una cota inferior no mejora el incumbente. Una cota elemental es el máximo entre la mayor carga parcial, $\lceil P/m\rceil$ y el mayor trabajo pendiente. La simetría y la poda conservan un representante de cada clase de continuaciones relevantes, pero el peor caso sigue siendo exponencial; B\&B no tiene garantía polinomial general. Hay algoritmos especializados con cotas más sofisticadas, pero sus resultados no se atribuyen al prototipo \citep{dellamico1995,haouari2008,mokotoff2004}.
+
+La PD puede guardar cargas de las primeras $m-1$ máquinas, dejando implícita la última a partir del trabajo total ya asignado. Con umbral $B$ hay a lo sumo $(B+1)^{m-1}$ estados por capa y $m$ transiciones por trabajo. Es exacta y pseudopolinomial para $m$ fijo; si $m$ varía, también crece la dimensión del estado. Se puede reconstruir una asignación guardando predecesores. Estas garantías son teóricas; los detalles de recurrencia, podas y correctitud se desarrollan en \citet{project-exact}.
+
+\subsection{List Scheduling y LPT}
+
+LS asigna cada trabajo, en el orden dado, a una máquina de carga mínima. Para el trabajo $k$ que termina último, sea $s$ la carga de su máquina antes de asignarlo. En ese instante cada máquina tenía carga al menos $s$, por lo que $ms\le P-p_k$. De aquí,
+\[
+ C_{LS}=s+p_k\le P/m+(1-1/m)p_k\le(2-1/m)OPT.
+\]
+LPT ordena trabajos en orden no creciente y aplica LS. Graham probó la cota ajustada $C_{LPT}\le(4/3-1/(3m))OPT$ para máquinas idénticas \citep[Teorema 2]{graham1969}. El argumento crítico considera la última tarea de una máquina de carga máxima: si su duración no supera $OPT/3$, se aplica la cota de LS; si la supera, la estructura de las tareas largas en una solución óptima y un argumento de intercambio completan el caso. Citamos el teorema como resultado externo y no como una demostración original completa del manuscrito \citep{project-approx,project-ptas}.
+
+Ambas reglas se ejecutan en tiempo polinomial: con heap mínimo LS cuesta $O(n\log(\min(n,m)+1))$ y LPT añade la ordenación $O(n\log n)$. Para $n\le m$ ambas alcanzan $p_{\max}=OPT$.
+
+\subsection{Esquemas PTAS y FPTAS}
+
+Para cada $m$ fijo, el FPTAS del proyecto redondea hacia abajo $p_j$ con paso $K=\varepsilon p_{\max}/n$, resuelve exactamente la instancia redondeada mediante PD y devuelve esa asignación aplicada a los tamaños originales. Cada máquina acumula menos de $nK=\varepsilon p_{\max}$ de error; como $p_{\max}\le OPT$, la salida tiene makespan a lo sumo $(1+\varepsilon)OPT$. La suma redondeada está acotada por $O(n^2/\varepsilon)$, por lo que el tiempo $O(nm(1+n^2/\varepsilon)^{m-1})$ es polinomial en la entrada y $1/\varepsilon$ para cada constante fija $m$. Es un FPTAS en ese régimen \citep{project-ptas,sahni1976}.
+
+Para $m$ variable existe un PTAS teórico de aproximación dual de Hochbaum y Shmoys: una subrutina de empaquetamiento permite aceptar umbrales con una pérdida controlada; una búsqueda geométrica de umbral produce razón $1+\varepsilon$ en tiempo polinomial en $n$ para cada $\varepsilon$ fijo, con exponente dependiente de $1/\varepsilon$ \citep{hochbaumshmoys1987}. No es FPTAS. La fuerte NP-dureza y la integralidad del objetivo excluyen un FPTAS variable bajo $P\ne NP$, pero no excluyen PTAS. El PTAS variable no está implementado en el prototipo.
+
+\section{Implementación}
+
+El prototipo está escrito en C++17 y usa GNU Make y la biblioteca estándar, con la extensión GCC \texttt{unsigned \_\_int128} para productos intermedios del FPTAS. Implementa LS, LPT, B\&B con simetría, PD exacta y FPTAS para $m$ fijo. Incluye CLI para resolver/verificar soluciones y un validador separado que vuelve a sumar cargas de forma dispersa. La entrada rechaza duraciones no positivas, datos sobrantes y sumas que exceden \texttt{uint64\_t}; no reserva arreglos de longitud $m$ cuando no hace falta.
+
+La suite incluida comprueba factibilidad de LS/LPT, compara B\&B y PD con un oráculo exhaustivo en instancias pequeñas, y verifica la garantía del FPTAS y la serialización \citep{project-implementation}.
+
+\section{Discusión y amenazas a la validez}
+
+Los resultados de complejidad y aproximación son propiedades matemáticas del modelo indicado; no son resultados medidos. El código es una implementación concreta cuyos límites incluyen enteros de 64 bits para la suma total, productos FPTAS de 128 bits y crecimiento rápido de PD/FPTAS. B\&B puede recorrer un árbol exponencial. Las pruebas funcionales incluidas no establecen rendimiento, escalabilidad ni superioridad entre algoritmos.
+
+Finalmente, la abstracción excluye heterogeneidad, estimación de tiempos, precedencias, recursos múltiples, comunicación, fallos y dinámica de STORM; no se afirma que estos algoritmos resuelvan su scheduler completo.
+
+\section{Conclusiones}
+
+Para $P||C_{\max}$, decisión es débilmente NP-completa con cada $m\ge2$ fijo y fuertemente NP-completa con $m$ variable. La PD exacta pseudopolinomial y el FPTAS corresponden al primer régimen; el segundo admite el PTAS dual teórico de Hochbaum--Shmoys, que no forma parte del prototipo. LS y LPT ofrecen garantías de peor caso conocidas. El código disponible implementa cinco métodos y fue sometido a pruebas deterministas pequeñas documentadas, sin que ello constituya evidencia comparativa.
+
+Las conclusiones se limitan a los teoremas y propiedades del código presentados aquí; no se extrapolan al sistema STORM.
+
+\section*{Disponibilidad y trazabilidad}
+
+El código y los documentos fuente de esta síntesis se encuentran en el repositorio. La matriz sección--fuente y las limitaciones de cada afirmación se detallan en \texttt{paper/TRACEABILITY.md}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
