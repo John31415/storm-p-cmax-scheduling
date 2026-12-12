@@ -33,7 +33,7 @@ Solution list_schedule(const Instance& a, bool lpt) {
 	vector <size_t> ord(n);
 	for (size_t i = 0; i < n; ++i) ord[i] = i;
 	if (lpt) {
-		stable_sort(all(ord), [&](size_t l, size_t r) {
+		stable_sort(ord.begin(), ord.end(), [&](size_t l, size_t r) {
 			if (a.p[l] != a.p[r])
 				return a.p[l] > a.p[r];
 			return l < r;
@@ -83,13 +83,13 @@ Solution dynamic_program(const Instance& a, bool rounded,
 		Solution ans;
 		ans.assignment.resize(n);
 		for (size_t j = 0; j < n; ++j) ans.assignment[j] = j;
-		ans.cmax = *max_element(all(a.p));
+		ans.cmax = *max_element(a.p.begin(), a.p.end());
 		return ans;
 	}
 
 	vector <Time> w = a.p;
 	if (rounded) {
-		const Time largest = *max_element(all(w));
+		const Time largest = *max_element(w.begin(), w.end());
 		for (auto& p : w) {
 			const auto base = static_cast<unsigned __int128>(p) * n;
 			const auto wide_max = ~static_cast<unsigned __int128>(0);
@@ -173,7 +173,7 @@ Solution branch_and_bound(const Instance& a) {
 	if (a.m == 1 || a.m >= n) return best;
 	vector <size_t> ord(n);
 	for (size_t i = 0; i < n; ++i) ord[i] = i;
-	stable_sort(all(ord), [&](size_t l, size_t r) {
+	stable_sort(ord.begin(), ord.end(), [&](size_t l, size_t r) {
 		if (a.p[l] != a.p[r])
 			return a.p[l] > a.p[r];
 		return l < r;
@@ -194,7 +194,7 @@ Solution branch_and_bound(const Instance& a) {
 		if (max({cur_max, lb, pmax_rest}) >= best.cmax) return;
 		vector <Time> tried;
 		for (size_t mac = 0; mac < load.size(); ++mac) {
-			if (find(all(tried), load[mac]) != tried.end()) continue;
+			if (find(tried.begin(), tried.end(), load[mac]) != tried.end()) continue;
 			tried.push_back(load[mac]);
 			const Time next = checked_add(load[mac], a.p[j], "carga B&B");
 			if (next >= best.cmax) continue;
