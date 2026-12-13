@@ -552,12 +552,12 @@ Bajo la formulación matemática:
 
 ## 11. Referencias
 
-$$GJ78$$ Michael R. Garey y David S. Johnson. "Strong" NP-Completeness
+**GJ78** Michael R. Garey y David S. Johnson. "Strong" NP-Completeness
 Results: Motivation, Examples, and Implications. *Journal of the ACM*,
 25(3):499--508, 1978. DOI:
 [10.1145/322077.322090](https://doi.org/10.1145/322077.322090).
 
-$$GJ79$$ Michael R. Garey y David S. Johnson. *Computers and
+**GJ79** Michael R. Garey y David S. Johnson. *Computers and
 Intractability: A Guide to the Theory of NP-Completeness*. W. H.
 Freeman, 1979. En particular, la sección 4.2.2 sobre demostraciones de
 NP-completitud fuerte y el catálogo A5.2, "Multiprocessor Scheduling".

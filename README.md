@@ -2,6 +2,10 @@
 
 Proyecto de investigación sobre asignación estática de trabajos independientes, no preemptivos y de duración entera positiva a máquinas idénticas. El objetivo es minimizar el makespan. Este prototipo estudia exclusivamente ese modelo matemático; no es el scheduler completo de STORM.
 
+## STORM
+
+[STORM](https://github.com/John31415/storm) (**S**calable **T**raining, **O**rchestration, **R**eplication and **M**achine Learning Model Deployment) es una plataforma distribuida para entrenar y servir modelos de aprendizaje automático.
+
 ## Implementación C++
 
 Para compilar se requiere GCC 13 o compatible con C++17 y GNU Make. El ejecutable no tiene dependencias externas; `make test` también requiere Python 3.
